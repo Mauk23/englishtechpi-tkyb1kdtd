@@ -95,12 +95,7 @@ export function Pricing() {
           {/* Card 2: Aula em Grupo (Featured / Popular Option) */}
           <div className="bg-white rounded-3xl p-8 border-2 border-[#E8402A] shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative motion-safe:md:-translate-y-2">
             {/* Top Badge */}
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#E8402A] to-[#F7941D] text-white text-xs font-extrabold uppercase tracking-wider shadow-md">
-                <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                Mais Escolhido • Acessível
-              </span>
-            </div>
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10"></div>
 
             <div>
               <div className="flex items-center justify-between mb-4 pt-2">
