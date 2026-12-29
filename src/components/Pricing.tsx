@@ -22,7 +22,7 @@ export function Pricing() {
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
           {/* Card 1: Aula Individual */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+          <div className="bg-white rounded-3xl p-8 border-2 border-[#E8402A] shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative motion-safe:md:-translate-y-2">
             {/* Top Badge */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#E8402A] to-[#F7941D] text-white text-xs font-extrabold uppercase tracking-wider shadow-md">
@@ -93,7 +93,7 @@ export function Pricing() {
           </div>
 
           {/* Card 2: Aula em Grupo (Featured / Popular Option) */}
-          <div className="bg-white rounded-3xl p-8 border-2 border-[#E8402A] shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative motion-safe:md:-translate-y-2">
+          <div className="bg-white rounded-3xl p-8 border-2 border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
             {/* Top Badge */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10"></div>
 
