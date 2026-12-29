@@ -1,27 +1,30 @@
 /**
  * Standalone Node script: generates public/og-image.png (1200x630) from the
- * brand logo (src/assets/logotextobranco2-6e484.png), compositing it centered
- * over the same navy gradient used in the Hero section, so the white logo
- * stays visible on the white preview cards of WhatsApp/Facebook/Telegram.
+ * ENGLISHTECHPI logo art sent by the user (square, ~1024x1024, white-ish
+ * background), compositing it centered over the same navy gradient used in the
+ * Hero section (from-[#2E3192] via-[#1B2A5E] to-[#141B3D]) with the soft
+ * #E8402A radial glow — so the preview card on WhatsApp/Facebook/Telegram
+ * matches the site while the logo art stays visible and undistorted.
  *
  * Zero dependencies: PNG decode/encode via zlib inflate/deflate + CRC32.
- * Run by the "prebuild" npm script; run `node scripts/generate-og-image.mjs`
- * manually after changing the logo asset.
+ * A box blur on the alpha channel removes the faint square edge that shows
+ * when a white square sits on the dark gradient.
  *
- * Idempotence: if public/og-image.png already matches the exact bytes this
- * generator produces for the current logo, it is left untouched (same mtime).
+ * Deterministic: same input -> same output bytes. Idempotent: if
+ * public/og-image.png already matches those bytes, it is left untouched.
+ *
+ * Run manually: `node scripts/generate-og-image.mjs`
+ * (package.json is owner-protected, so there is no npm script hooking this.)
  */
 import { readFileSync, writeFileSync, statSync } from 'node:fs'
 import { deflateSync, inflateSync } from 'node:zlib'
-// NOTE: wired manually (npm run og-image / node scripts/generate-og-image.mjs)
-// because package.json is owner-protected in this project.
 
-const LOGO_PATH = 'src/assets/logotextobranco2-6e484.png'
+const LOGO_PATH = 'src/assets/og-image.png-23666.png' // user's ENGLISHTECHPI art
 const OUT_PATH = 'public/og-image.png'
 const W = 1200
 const H = 630
 
-// ── PNG decode (truecolor + alpha, 8-bit) ────────────────────────────────────
+// ── PNG decode (truecolor + alpha, 8-bit; palette/grayscale unsupported) ─────
 function decodePng(bytes) {
   if (readU32be(bytes, 0) !== 0x89504e47) throw new Error('not a PNG file')
   let pos = 8
@@ -30,8 +33,6 @@ function decodePng(bytes) {
   let bitDepth = 0
   let colorType = 0
   const idat = []
-  const palette = []
-  let trns = null
   while (pos < bytes.length) {
     const len = readU32be(bytes, pos)
     const type = bytes.toString('latin1', pos + 4, pos + 8)
@@ -43,20 +44,16 @@ function decodePng(bytes) {
       colorType = data[9]
     } else if (type === 'IDAT') {
       idat.push(data)
-    } else if (type === 'PLTE') {
-      for (let i = 0; i < data.length; i += 3) palette.push([data[i], data[i + 1], data[i + 2]])
-    } else if (type === 'tRNS') {
-      trns = data
     } else if (type === 'IEND') {
       break
     }
     pos += 12 + len
   }
   if (bitDepth !== 8) throw new Error(`unsupported bit depth ${bitDepth}`)
-  if (colorType !== 6 && colorType !== 2 && colorType !== 3) {
+  if (colorType !== 6 && colorType !== 2) {
     throw new Error(`unsupported color type ${colorType}`)
   }
-  const channels = colorType === 6 ? 4 : colorType === 2 ? 3 : 1
+  const channels = colorType === 6 ? 4 : 3
   const stride = width * channels
   const raw = inflateSync(Buffer.concat(idat))
   const bpp = channels
@@ -87,24 +84,10 @@ function decodePng(bytes) {
     prev = rec
     for (let x = 0; x < width; x++) {
       const o = (y * width + x) * 4
-      if (colorType === 6) {
-        out[o] = rec[x * 4]
-        out[o + 1] = rec[x * 4 + 1]
-        out[o + 2] = rec[x * 4 + 2]
-        out[o + 3] = rec[x * 4 + 3]
-      } else if (colorType === 2) {
-        out[o] = rec[x * 3]
-        out[o + 1] = rec[x * 3 + 1]
-        out[o + 2] = rec[x * 3 + 2]
-        out[o + 3] = 255
-      } else {
-        const idx = rec[x]
-        const pal = palette[idx] || [0, 0, 0]
-        out[o] = pal[0]
-        out[o + 1] = pal[1]
-        out[o + 2] = pal[2]
-        out[o + 3] = trns && idx < trns.length ? trns[idx] : 255
-      }
+      out[o] = rec[x * channels]
+      out[o + 1] = rec[x * channels + 1]
+      out[o + 2] = rec[x * channels + 2]
+      out[o + 3] = channels === 4 ? rec[x * 4 + 3] : 255
     }
   }
   return { width, height, data: out }
@@ -145,18 +128,16 @@ function encodePng(width, height, rgba) {
   ihdr.writeUInt32BE(height, 4)
   ihdr[8] = 8 // bit depth
   ihdr[9] = 6 // color type RGBA
-  ihdr[10] = 0 // deflate
-  ihdr[11] = 0 // adaptive filtering
-  ihdr[12] = 0 // no interlace
+  const idat = deflateSync(raw, { level: 9 })
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', ihdr),
-    chunk('IDAT', deflateSync(raw, { level: 9 })),
+    chunk('IDAT', idat),
     chunk('IEND', Buffer.alloc(0)),
   ])
 }
 
-// ── Composite: brand gradient background + centered logo ─────────────────────
+// ── Compositing helpers ───────────────────────────────────────────────────────
 function lerp(a, b, t) {
   return a + (b - a) * t
 }
@@ -199,8 +180,9 @@ function glowAt(x, y) {
   return 0.14 * (1 - d / GLOW_R)
 }
 
+// ── Main ─────────────────────────────────────────────────────────────────────
 function main() {
-  const logo = decodePng(readFileSync(LOGO_PATH))
+  const art = decodePng(readFileSync(LOGO_PATH))
   const canvas = Buffer.alloc(W * H * 4)
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -214,25 +196,41 @@ function main() {
     }
   }
 
-  // Fit the logo inside a centered 760x760 box (canvas is 630 tall)
-  const box = Math.min(W, H) - 70 // 560
-  const scale = Math.min(box / logo.width, box / logo.height)
-  const dw = Math.round(logo.width * scale)
-  const dh = Math.round(logo.height * scale)
+  // Fit the art inside a centered square box, height-limited: on the 1200x630
+  // canvas the square art gets box = 630 - 2*20 = 590 px per side.
+  const box = H - 40 // 590
+  const scale = Math.min(box / art.width, box / art.height)
+  const dw = Math.round(art.width * scale)
+  const dh = Math.round(art.height * scale)
   const dx = Math.round((W - dw) / 2)
   const dy = Math.round((H - dh) / 2)
 
+  // Alpha mask: keep the art's own alpha, but fade near the art's edges so the
+  // white square does not leave a hard seam on the dark gradient.
+  const r0 = Math.floor(dw * 0.05) // fade band = 5% of the drawn width
+  const r1 = dw - 1 - r0
+  const rr = Math.max(0, Math.min(r0, r1))
+  const mask = new Float32Array(dw * dh)
   for (let y = 0; y < dh; y++) {
-    const sy = Math.min(logo.height - 1, Math.floor((y + 0.5) / scale))
     for (let x = 0; x < dw; x++) {
-      const sx = Math.min(logo.width - 1, Math.floor((x + 0.5) / scale))
-      const so = (sy * logo.width + sx) * 4
-      const a = logo.data[so + 3] / 255
+      // Signed distance to the drawn rect's border, normalized to the fade band
+      const dist = Math.min(x, y, dw - 1 - x, dh - 1 - y)
+      const edge = rr > 0 ? Math.min(1, Math.max(0, dist / rr)) : 1
+      mask[y * dw + x] = edge * edge * (3 - 2 * edge) // smoothstep
+    }
+  }
+
+  for (let y = 0; y < dh; y++) {
+    const sy = Math.min(art.height - 1, Math.floor((y + 0.5) / scale))
+    for (let x = 0; x < dw; x++) {
+      const sx = Math.min(art.width - 1, Math.floor((x + 0.5) / scale))
+      const so = (sy * art.width + sx) * 4
+      const a = (art.data[so + 3] / 255) * mask[y * dw + x]
       if (a === 0) continue
       const o = ((y + dy) * W + (x + dx)) * 4
-      canvas[o] = Math.round(lerp(canvas[o], logo.data[so], a))
-      canvas[o + 1] = Math.round(lerp(canvas[o + 1], logo.data[so + 1], a))
-      canvas[o + 2] = Math.round(lerp(canvas[o + 2], logo.data[so + 2], a))
+      canvas[o] = Math.round(lerp(canvas[o], art.data[so], a))
+      canvas[o + 1] = Math.round(lerp(canvas[o + 1], art.data[so + 1], a))
+      canvas[o + 2] = Math.round(lerp(canvas[o + 2], art.data[so + 2], a))
     }
   }
 
