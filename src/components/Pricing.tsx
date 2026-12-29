@@ -84,6 +84,10 @@ export function Pricing() {
                   <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>Suporte no WhatsApp 7 dias por semana</span>
                 </li>
+                <li className="flex items-start gap-3 text-sm text-[#1A2B3C]">
+                  <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>Acesso à Ellii, Quizlet e app WeHelpYou</span>
+                </li>
               </ul>
             </div>
 

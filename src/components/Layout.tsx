@@ -7,7 +7,7 @@ export default function Layout() {
   const mainRef = useRef<HTMLElement>(null)
 
   return (
-    <div className="flex flex-col min-h-dvh bg-[#FBF6EF] text-[#1A2B3C] font-sans selection:bg-[#F7941D]/25 selection:text-[#1B2A5E]">
+    <div className="flex flex-col min-h-dvh overflow-x-hidden bg-[#FBF6EF] text-[#1A2B3C] font-sans selection:bg-[#F7941D]/25 selection:text-[#1B2A5E]">
       {/* Skip to content link for accessibility */}
       <a
         href="#main"

@@ -119,7 +119,7 @@ export function Navbar() {
         aria-modal="true"
         aria-label="Menu de navegação"
         className={cn(
-          'fixed inset-0 z-50 lg:hidden transition-all duration-300',
+          'fixed inset-0 z-50 lg:hidden overflow-hidden transition-all duration-300',
           mobileMenuOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible',
         )}
       >
