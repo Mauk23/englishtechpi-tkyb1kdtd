@@ -5,6 +5,7 @@ import { HowItWorks } from '@/components/HowItWorks'
 import { Benefits } from '@/components/Benefits'
 import { MaterialsIncluded } from '@/components/MaterialsIncluded'
 import { Pricing } from '@/components/Pricing'
+import { Testimonials } from '@/components/Testimonials'
 import { TargetAudience } from '@/components/TargetAudience'
 import { Faq } from '@/components/Faq'
 import { FinalCta } from '@/components/FinalCta'
@@ -34,13 +35,16 @@ export default function Index() {
       {/* 6. Preços / Investimento */}
       <Pricing />
 
-      {/* 7. Para Quem É */}
+      {/* 7. Depoimentos de alunos (dados de exemplo) */}
+      <Testimonials />
+
+      {/* 8. Para Quem É */}
       <TargetAudience />
 
-      {/* 8. Perguntas Frequentes (FAQ) */}
+      {/* 9. Perguntas Frequentes (FAQ) */}
       <Faq />
 
-      {/* 9. Final CTA Banner */}
+      {/* 10. Final CTA Banner */}
       <FinalCta />
     </div>
   )
