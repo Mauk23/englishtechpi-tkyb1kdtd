@@ -53,6 +53,10 @@ function decodePng(bytes) {
   if (colorType !== 6 && colorType !== 2) {
     throw new Error(`unsupported color type ${colorType}`)
   }
+  const interlace = data[12]
+  if (interlace !== 0) {
+    throw new Error('interlaced PNG not supported — re-export the art without interlacing')
+  }
   const channels = colorType === 6 ? 4 : 3
   const stride = width * channels
   const raw = inflateSync(Buffer.concat(idat))
