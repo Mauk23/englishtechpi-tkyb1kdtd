@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react'
+import { ChevronDown, HelpCircle, MessageCircle, MessageCircleQuestion } from 'lucide-react'
 import { WHATSAPP_URL } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -66,11 +66,11 @@ export function Faq() {
       <div className="max-w-[850px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF6B4A]/10 text-[#FF6B4A] text-xs font-extrabold uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Dúvidas frequentes</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8402A]/10 text-[#E8402A] text-xs font-extrabold uppercase tracking-wider">
+            <MessageCircleQuestion className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>FAQ</span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0F2B46] tracking-tight">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1B2A5E] tracking-tight">
             Tudo o que você precisa saber
           </h2>
           <p className="text-base sm:text-lg text-[#5C6E82] leading-relaxed">
@@ -88,7 +88,7 @@ export function Faq() {
                 className={cn(
                   'rounded-2xl border transition-all duration-200 overflow-hidden',
                   isOpen
-                    ? 'bg-white border-[#FF6B4A]/50 shadow-md ring-1 ring-[#FF6B4A]/20'
+                    ? 'bg-white border-[#E8402A]/50 shadow-md ring-1 ring-[#E8402A]/20'
                     : 'bg-white/80 hover:bg-white border-slate-200 shadow-sm',
                 )}
               >
@@ -99,14 +99,14 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`${item.id}-content`}
                     id={`${item.id}-trigger`}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-[#0F2B46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] transition-colors"
+                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-[#1B2A5E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] transition-colors"
                   >
                     <span>{item.question}</span>
                     <span
                       className={cn(
                         'w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300',
                         isOpen
-                          ? 'bg-[#FF6B4A] text-white rotate-180'
+                          ? 'bg-[#E8402A] text-white rotate-180'
                           : 'bg-slate-100 text-slate-500',
                       )}
                       aria-hidden="true"
@@ -139,7 +139,7 @@ export function Faq() {
         {/* WhatsApp doubt helper */}
         <div className="mt-12 text-center p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-left space-y-1">
-            <h3 className="font-heading font-bold text-base text-[#0F2B46]">
+            <h3 className="font-heading font-bold text-base text-[#1B2A5E]">
               Ainda ficou com alguma dúvida?
             </h3>
             <p className="text-xs sm:text-sm text-[#5C6E82]">

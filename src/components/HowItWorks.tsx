@@ -45,10 +45,10 @@ export function HowItWorks() {
       <div className="max-w-[1150px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF6B4A]/10 text-[#FF6B4A] text-xs font-extrabold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8402A]/10 text-[#E8402A] text-xs font-extrabold uppercase tracking-wider">
             <span>Como funciona</span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0F2B46] tracking-tight">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1B2A5E] tracking-tight">
             Quatro passos para falar inglês com confiança
           </h2>
           <p className="text-base sm:text-lg text-[#5C6E82] leading-relaxed">
@@ -64,24 +64,24 @@ export function HowItWorks() {
             return (
               <div
                 key={step.number}
-                className="group relative bg-[#FBF6EF] rounded-2xl p-6 border border-slate-200/70 hover:border-[#FF6B4A]/50 hover:shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative bg-[#FBF6EF] rounded-2xl p-6 border border-slate-200/70 hover:border-[#E8402A]/50 hover:shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-between"
               >
                 {/* Step badge & icon */}
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="w-10 h-10 rounded-xl bg-[#0F2B46] text-white font-heading font-extrabold text-lg flex items-center justify-center shadow-md group-hover:bg-[#FF6B4A] transition-colors">
+                    <span className="w-10 h-10 rounded-xl bg-[#1B2A5E] text-white font-heading font-extrabold text-lg flex items-center justify-center shadow-md group-hover:bg-[#E8402A] transition-colors">
                       {step.number}
                     </span>
-                    <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#FF6B4A] shadow-sm">
+                    <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#E8402A] shadow-sm">
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B4A] block mb-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#E8402A] block mb-1">
                     {step.highlight}
                   </span>
 
-                  <h3 className="font-heading font-bold text-lg text-[#0F2B46] mb-2 leading-snug">
+                  <h3 className="font-heading font-bold text-lg text-[#1B2A5E] mb-2 leading-snug">
                     {step.title}
                   </h3>
 

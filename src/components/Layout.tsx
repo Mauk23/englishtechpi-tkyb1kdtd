@@ -7,11 +7,11 @@ export default function Layout() {
   const mainRef = useRef<HTMLElement>(null)
 
   return (
-    <div className="flex flex-col min-h-dvh bg-[#FBF6EF] text-[#1A2B3C] font-sans selection:bg-[#FF6B4A]/20 selection:text-[#0F2B46]">
+    <div className="flex flex-col min-h-dvh bg-[#FBF6EF] text-[#1A2B3C] font-sans selection:bg-[#F7941D]/25 selection:text-[#1B2A5E]">
       {/* Skip to content link for accessibility */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:text-[#0F2B46] focus:px-4 focus:py-2 focus:ring-2 focus:ring-[#25D366] focus:shadow-lg font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:text-[#1B2A5E] focus:px-4 focus:py-2 focus:ring-2 focus:ring-[#25D366] focus:shadow-lg font-bold"
       >
         Pular para o conteúdo principal
       </a>

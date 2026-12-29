@@ -6,6 +6,7 @@ export const WHATSAPP_NUMBER = '5586995418732'
 export const WHATSAPP_NUMBER_FORMATTED = '(86) 99541-8732'
 export const WHATSAPP_MESSAGE = 'Olá! Quero saber mais sobre as aulas de inglês do ENGLISHTECH.PI'
 export const INSTAGRAM_HANDLE = '@ENGLISHTECHPI'
+export const INSTAGRAM_URL = 'https://www.instagram.com/englishtechpi/'
 
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   WHATSAPP_MESSAGE,

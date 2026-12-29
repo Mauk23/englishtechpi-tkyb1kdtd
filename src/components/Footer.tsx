@@ -1,10 +1,12 @@
-import { Sparkles, MessageCircle, Instagram } from 'lucide-react'
+import { MessageCircle, Instagram } from 'lucide-react'
 import {
   NAV_ITEMS,
   WHATSAPP_URL,
   WHATSAPP_NUMBER_FORMATTED,
   INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
 } from '@/lib/constants'
+import logoUrl from '@/assets/logotextobranco2-6e484.png'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -20,18 +22,19 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-[#0A1F33] text-white/80 border-t border-white/10 pt-16 pb-12">
+    <footer className="bg-[#141B3D] text-white/80 border-t border-white/10 pt-16 pb-12">
       <div className="max-w-[1150px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand & Tagline */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B4A] to-[#FFC24B] flex items-center justify-center text-white shadow-md">
-                <Sparkles className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <span className="font-heading font-extrabold text-xl tracking-tight text-white">
-                ENGLISHTECH<span className="text-[#FF6B4A]">.PI</span>
-              </span>
+              <img
+                src={logoUrl}
+                alt="ENGLISHTECH.PI — logo oficial: globo com estrelas e o texto EnglishTechPI"
+                width={120}
+                height={120}
+                className="h-11 w-auto object-contain"
+              />
             </div>
             <p className="text-sm text-white/70 max-w-sm leading-relaxed">
               Fale inglês de verdade, do zero ao avançado, com aulas ao vivo pelo Google Meet
@@ -83,10 +86,19 @@ export function Footer() {
                 <span className="sr-only">(abre em nova aba)</span>
               </a>
               <div className="flex items-center gap-2 text-sm text-white/70">
-                <Instagram className="w-4 h-4 text-[#FF6B4A] shrink-0" aria-hidden="true" />
+                <Instagram className="w-4 h-4 text-[#F7941D] shrink-0" aria-hidden="true" />
                 <span>
                   Instagram:{' '}
-                  <strong className="text-white font-semibold">{INSTAGRAM_HANDLE}</strong>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Instagram ${INSTAGRAM_HANDLE} (abre em nova aba)`}
+                    className="text-white font-semibold hover:text-[#F7941D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7941D] rounded-sm underline-offset-2 hover:underline"
+                  >
+                    {INSTAGRAM_HANDLE}
+                  </a>
+                  <span className="sr-only">(abre em nova aba)</span>
                 </span>
               </div>
             </div>

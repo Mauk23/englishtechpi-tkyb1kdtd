@@ -1,14 +1,6 @@
-import {
-  CheckCircle2,
-  ChevronDown,
-  Video,
-  Users,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-  MessageSquare,
-} from 'lucide-react'
+import { CheckCircle2, ChevronDown, Clock, MessageSquare } from 'lucide-react'
 import { WhatsAppButton } from './WhatsAppButton'
+import logoUrl from '@/assets/logotextobranco2-6e484.png'
 
 export function Hero() {
   const scrollToNext = () => {
@@ -19,20 +11,20 @@ export function Hero() {
   }
 
   return (
-    <section className="relative min-h-dvh bg-gradient-to-b from-[#0A1F33] via-[#0F2B46] to-[#0A1F33] text-white pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden flex flex-col justify-between">
+    <section className="relative min-h-dvh bg-gradient-to-b from-[#2E3192] via-[#1B2A5E] to-[#141B3D] text-white pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden flex flex-col justify-between">
       {/* Animated drifting blurred ambient shapes */}
       <div
-        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#FF6B4A]/15 blur-3xl motion-safe:animate-pulse"
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#E8402A]/20 blur-3xl motion-safe:animate-pulse"
         style={{ animationDuration: '8s' }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/3 -right-20 w-[450px] h-[450px] rounded-full bg-[#FFC24B]/15 blur-3xl motion-safe:animate-pulse"
+        className="pointer-events-none absolute top-1/3 -right-20 w-[450px] h-[450px] rounded-full bg-[#F7941D]/20 blur-3xl motion-safe:animate-pulse"
         style={{ animationDuration: '10s' }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-32 left-1/4 w-[500px] h-[500px] rounded-full bg-[#25D366]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 left-1/4 w-[500px] h-[500px] rounded-full bg-[#1B75BC]/20 blur-3xl"
         aria-hidden="true"
       />
 
@@ -52,7 +44,7 @@ export function Hero() {
             {/* Headline */}
             <h1 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-white">
               Fale inglês de verdade,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#FFC24B] to-[#FF6B4A]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8402A] via-[#F7941D] to-[#E8402A]">
                 do zero ao avançado
               </span>
               , com aulas ao vivo do seu jeito
@@ -95,7 +87,7 @@ export function Hero() {
             {/* Key stats row matching reference */}
             <div className="pt-6 grid grid-cols-3 gap-3 sm:gap-6 border-t border-white/10">
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-white/10">
-                <div className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-[#FFC24B]">
+                <div className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-[#F7941D]">
                   A0 → C1
                 </div>
                 <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-0.5">
@@ -103,7 +95,7 @@ export function Hero() {
                 </div>
               </div>
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-3 sm:p-4 border border-white/10">
-                <div className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-[#FF6B4A]">
+                <div className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-[#E8402A]">
                   2 a 5
                 </div>
                 <div className="text-[11px] sm:text-xs text-white/70 font-medium mt-0.5">
@@ -121,102 +113,29 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Hero Visual Illustration & Micro-Cards */}
+          {/* Right Column: Official Logo */}
           <div className="lg:col-span-5 relative flex justify-center">
-            {/* Visual Classroom Composition */}
-            <div className="relative w-full max-w-[420px] aspect-[4/4.6] rounded-3xl bg-gradient-to-b from-white/10 to-white/5 border border-white/15 p-6 backdrop-blur-md shadow-2xl flex flex-col justify-between overflow-hidden">
-              {/* Subtle background grid / decorative glow */}
-              <div
-                className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#FF6B4A]/20 blur-2xl"
-                aria-hidden="true"
+            {/* Decorative glow behind the logo */}
+            <div
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full bg-gradient-to-br from-[#E8402A]/25 via-[#F7941D]/20 to-[#1B75BC]/25 blur-3xl"
+              aria-hidden="true"
+            />
+
+            {/* Big official logo */}
+            <div className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] rounded-3xl bg-white/5 border border-white/15 backdrop-blur-md shadow-2xl p-6 sm:p-8">
+              <img
+                src={logoUrl}
+                alt="ENGLISHTECH.PI — logo oficial: globo com estrelas e o texto EnglishTechPI"
+                width={1024}
+                height={1024}
+                fetchPriority="high"
+                className="w-full h-auto object-contain"
               />
-              <div
-                className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#25D366]/20 blur-2xl"
-                aria-hidden="true"
-              />
-
-              {/* Top bar simulating live Meet classroom */}
-              <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">
-                    <Video className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-white block">Google Meet Live</span>
-                    <span className="text-[10px] text-white/60">English Immersion Session</span>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-[10px] font-bold text-red-300">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"
-                    aria-hidden="true"
-                  />
-                  AO VIVO
-                </span>
-              </div>
-
-              {/* Central Graphic: Animated Speech Bubble & Conversation Flow */}
-              <div className="relative z-10 my-auto py-4 flex flex-col items-center text-center space-y-4">
-                {/* Speech bubble 1 */}
-                <div className="w-full bg-[#0F2B46]/90 border border-white/20 rounded-2xl p-3.5 shadow-lg text-left flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#FF6B4A] flex items-center justify-center text-white font-bold text-xs shrink-0">
-                    You
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs text-white/70">Prática desde a 1ª aula:</p>
-                    <p className="text-sm font-semibold text-white">
-                      "I want to speak English fluently in my work and travels!"
-                    </p>
-                  </div>
-                </div>
-
-                {/* Speech bubble 2 */}
-                <div className="w-full bg-gradient-to-r from-[#FF6B4A]/20 to-[#FFC24B]/20 border border-[#FFC24B]/30 rounded-2xl p-3.5 shadow-lg text-left flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#25D366] to-[#1FBD5A] flex items-center justify-center text-[#0A1F33] font-extrabold text-xs shrink-0">
-                    ENG
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs text-[#FFC24B] font-semibold">
-                      Teacher • Feedback ao vivo:
-                    </p>
-                    <p className="text-sm font-medium text-white/95">
-                      "Awesome pronunciation! Let's build your next sentence together."
-                    </p>
-                  </div>
-                </div>
-
-                {/* Micro badges arc */}
-                <div className="pt-2 flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-[#FFC24B] border border-white/10">
-                    A0 Zero
-                  </span>
-                  <span className="text-white/40 self-center">→</span>
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-white border border-white/10">
-                    B1 / B2
-                  </span>
-                  <span className="text-white/40 self-center">→</span>
-                  <span className="px-3 py-1 rounded-full bg-[#25D366]/20 text-[11px] font-bold text-[#25D366] border border-[#25D366]/30">
-                    C1 Avançado
-                  </span>
-                </div>
-              </div>
-
-              {/* Bottom Micro-cards */}
-              <div className="relative z-10 grid grid-cols-2 gap-2 pt-3 border-t border-white/10 text-xs">
-                <div className="flex items-center gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
-                  <Users className="w-4 h-4 text-[#FFC24B] shrink-0" aria-hidden="true" />
-                  <span className="text-[11px] font-medium text-white/90">Turmas de 2 a 5</span>
-                </div>
-                <div className="flex items-center gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
-                  <ShieldCheck className="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true" />
-                  <span className="text-[11px] font-medium text-white/90">Sem Fidelidade</span>
-                </div>
-              </div>
             </div>
 
             {/* Floating micro-card badge 1 */}
-            <div className="hidden sm:flex absolute -bottom-5 -left-4 z-20 items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0F2B46] border border-[#FF6B4A]/40 shadow-xl backdrop-blur-md">
-              <div className="w-8 h-8 rounded-xl bg-[#FF6B4A]/20 flex items-center justify-center text-[#FF6B4A]">
+            <div className="hidden sm:flex absolute -bottom-5 -left-4 z-20 items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#141B3D] border border-[#F7941D]/40 shadow-xl backdrop-blur-md">
+              <div className="w-8 h-8 rounded-xl bg-[#F7941D]/20 flex items-center justify-center text-[#F7941D]">
                 <Clock className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
@@ -228,7 +147,7 @@ export function Hero() {
             </div>
 
             {/* Floating micro-card badge 2 */}
-            <div className="hidden sm:flex absolute -top-4 -right-4 z-20 items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0F2B46] border border-[#25D366]/40 shadow-xl backdrop-blur-md">
+            <div className="hidden sm:flex absolute -top-4 -right-4 z-20 items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#141B3D] border border-[#25D366]/40 shadow-xl backdrop-blur-md">
               <MessageSquare className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
               <span className="text-xs font-bold text-white">Suporte WhatsApp 7 dias</span>
             </div>
@@ -248,7 +167,7 @@ export function Hero() {
             Conheça os níveis
           </span>
           <ChevronDown
-            className="w-5 h-5 motion-safe:animate-bounce text-[#FFC24B]"
+            className="w-5 h-5 motion-safe:animate-bounce text-[#F7941D]"
             aria-hidden="true"
           />
         </button>

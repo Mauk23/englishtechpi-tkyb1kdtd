@@ -17,7 +17,7 @@ const LEVELS: Level[] = [
     subtitle: 'Zero absoluto',
     description: 'Primeiro contato com o idioma, alfabeto, números e cumprimentos básicos.',
     color: 'text-slate-800 dark:text-slate-100',
-    accentBorder: 'hover:border-[#FF6B4A]',
+    accentBorder: 'hover:border-[#E8402A]',
     bgPill: 'bg-slate-200 text-slate-800',
   },
   {
@@ -26,8 +26,8 @@ const LEVELS: Level[] = [
     subtitle: 'Iniciante',
     description: 'Apresentar-se, falar de rotina, família, compras e frases do dia a dia.',
     color: 'text-slate-800 dark:text-slate-100',
-    accentBorder: 'hover:border-[#FF6B4A]',
-    bgPill: 'bg-amber-100 text-amber-900 border border-amber-300',
+    accentBorder: 'hover:border-[#F7941D]',
+    bgPill: 'bg-orange-100 text-orange-900 border border-orange-300',
   },
   {
     code: 'A2',
@@ -35,7 +35,7 @@ const LEVELS: Level[] = [
     subtitle: 'Comunicação simples',
     description: 'Expressar passado, fazer pedidos em viagens, conversas cotidianas curtas.',
     color: 'text-slate-800 dark:text-slate-100',
-    accentBorder: 'hover:border-[#FF6B4A]',
+    accentBorder: 'hover:border-[#F7941D]',
     bgPill: 'bg-orange-100 text-orange-900 border border-orange-300',
   },
   {
@@ -44,7 +44,7 @@ const LEVELS: Level[] = [
     subtitle: 'Independência',
     description: 'Lidar com a maioria das situações de viagem, trabalho inicial e opiniões.',
     color: 'text-slate-800 dark:text-slate-100',
-    accentBorder: 'hover:border-[#FF6B4A]',
+    accentBorder: 'hover:border-[#1B75BC]',
     bgPill: 'bg-blue-100 text-blue-900 border border-blue-300',
   },
   {
@@ -53,8 +53,8 @@ const LEVELS: Level[] = [
     subtitle: 'Fluência operacional',
     description: 'Conversação espontânea sobre temas complexos, reuniões e debates.',
     color: 'text-slate-800 dark:text-slate-100',
-    accentBorder: 'hover:border-[#FF6B4A]',
-    bgPill: 'bg-teal-100 text-teal-900 border border-teal-300',
+    accentBorder: 'hover:border-[#1B75BC]',
+    bgPill: 'bg-sky-100 text-sky-900 border border-sky-300',
   },
   {
     code: 'C1',
@@ -74,11 +74,11 @@ export function LevelsProgression() {
       <div className="max-w-[1150px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-14 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF6B4A]/10 text-[#FF6B4A] text-xs font-extrabold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8402A]/10 text-[#E8402A] text-xs font-extrabold uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Sua progressão</span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0F2B46] tracking-tight">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1B2A5E] tracking-tight">
             Do zero absoluto ao avançado
           </h2>
           <p className="text-base sm:text-lg text-[#5C6E82] leading-relaxed">
@@ -105,17 +105,17 @@ export function LevelsProgression() {
 
               {/* Title & description */}
               <div className="space-y-2 mb-4">
-                <h3 className="font-heading font-extrabold text-lg text-[#0F2B46] group-hover:text-[#FF6B4A] transition-colors">
+                <h3 className="font-heading font-extrabold text-lg text-[#1B2A5E] group-hover:text-[#E8402A] transition-colors">
                   {level.name}
                 </h3>
-                <p className="text-xs font-semibold text-[#FF6B4A]">{level.subtitle}</p>
+                <p className="text-xs font-semibold text-[#E8402A]">{level.subtitle}</p>
                 <p className="text-xs text-[#5C6E82] leading-relaxed">{level.description}</p>
               </div>
 
               {/* Subtle bottom progress bar */}
               <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden mt-auto">
                 <div
-                  className="bg-gradient-to-r from-[#FF6B4A] to-[#FFC24B] h-full rounded-full transition-all duration-500"
+                  className="bg-gradient-to-r from-[#E8402A] to-[#F7941D] h-full rounded-full transition-all duration-500"
                   style={{ width: `${((idx + 1) / LEVELS.length) * 100}%` }}
                 />
               </div>

@@ -31,7 +31,7 @@ export function WhatsAppButton({
     primary:
       'bg-[#25D366] text-[#0A1F33] hover:bg-[#1FBD5A] shadow-[0_8px_24px_rgba(37,211,102,0.35)] hover:shadow-[0_12px_28px_rgba(37,211,102,0.45)]',
     secondary:
-      'bg-[#FF6B4A] text-white hover:bg-[#F05A3A] shadow-[0_8px_24px_rgba(255,107,74,0.35)]',
+      'bg-gradient-to-r from-[#E8402A] to-[#F7941D] text-white hover:from-[#D63520] hover:to-[#E08410] shadow-[0_8px_24px_rgba(232,64,42,0.35)]',
     navbar:
       'bg-[#25D366] text-[#0A1F33] hover:bg-[#1FBD5A] shadow-[0_4px_16px_rgba(37,211,102,0.3)]',
     subtle: 'bg-white/10 hover:bg-white/20 text-white border border-white/20',

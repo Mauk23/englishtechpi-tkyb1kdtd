@@ -23,7 +23,7 @@ const BENEFITS: Benefit[] = [
       'Foco em fala e comunicação, adaptado a objetivos como viagem, trabalho e entrevistas.',
     icon: Target,
     badge: 'Personalizado',
-    accent: 'from-[#FF6B4A]/20 to-[#FFC24B]/20 text-[#FF6B4A]',
+    accent: 'from-[#E8402A]/20 to-[#F7941D]/20 text-[#E8402A]',
   },
   {
     title: 'Atividades gamificadas no Quizlet',
@@ -56,10 +56,10 @@ export function Benefits() {
       <div className="max-w-[1150px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF6B4A]/10 text-[#FF6B4A] text-xs font-extrabold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8402A]/10 text-[#E8402A] text-xs font-extrabold uppercase tracking-wider">
             <span>O que você recebe</span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0F2B46] tracking-tight">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1B2A5E] tracking-tight">
             Tudo o que você precisa, em um só lugar
           </h2>
           <p className="text-base sm:text-lg text-[#5C6E82] leading-relaxed">
@@ -76,7 +76,7 @@ export function Benefits() {
             return (
               <div
                 key={item.title}
-                className={`group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-[#FF6B4A]/50 transition-all duration-300 motion-safe:hover:-translate-y-1.5 flex flex-col justify-between ${
+                className={`group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-[#E8402A]/50 transition-all duration-300 motion-safe:hover:-translate-y-1.5 flex flex-col justify-between ${
                   isLast ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
@@ -94,7 +94,7 @@ export function Benefits() {
                     )}
                   </div>
 
-                  <h3 className="font-heading font-bold text-xl text-[#0F2B46] mb-2.5 group-hover:text-[#FF6B4A] transition-colors">
+                  <h3 className="font-heading font-bold text-xl text-[#1B2A5E] mb-2.5 group-hover:text-[#E8402A] transition-colors">
                     {item.title}
                   </h3>
 
@@ -102,7 +102,7 @@ export function Benefits() {
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-semibold text-[#0F2B46]">Incluso no curso</span>
+                  <span className="font-semibold text-[#1B2A5E]">Incluso no curso</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" aria-hidden="true" />
                 </div>
               </div>

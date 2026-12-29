@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Sparkles, MessageCircle } from 'lucide-react'
+import { Menu, X, MessageCircle } from 'lucide-react'
 import { NAV_ITEMS, WHATSAPP_URL } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import logoUrl from '@/assets/logotextobranco2-6e484.png'
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -45,7 +46,7 @@ export function Navbar() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           isScrolled
-            ? 'bg-[#0F2B46]/90 backdrop-blur-md shadow-lg shadow-black/20 border-b border-white/10 py-3'
+            ? 'bg-[#2E3192]/90 backdrop-blur-md shadow-lg shadow-black/20 border-b border-white/10 py-3'
             : 'bg-transparent py-5',
         )}
       >
@@ -57,19 +58,15 @@ export function Navbar() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
             aria-label="ENGLISHTECH.PI — Voltar ao topo"
-            className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-md p-1 text-left"
+            className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-md p-1 text-left"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B4A] to-[#FFC24B] flex items-center justify-center text-white shadow-md shadow-[#FF6B4A]/25 transition-transform group-hover:scale-105">
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center">
-                ENGLISHTECH<span className="text-[#FF6B4A]">.PI</span>
-              </span>
-              <span className="text-[10px] tracking-wider uppercase text-white/70 font-semibold -mt-1">
-                Aulas de Inglês Online
-              </span>
-            </div>
+            <img
+              src={logoUrl}
+              alt="ENGLISHTECH.PI — logo oficial: globo com estrelas e o texto EnglishTechPI"
+              width={120}
+              height={120}
+              className="h-11 w-auto object-contain transition-transform group-hover:scale-105"
+            />
           </button>
 
           {/* Desktop Navigation Links */}
@@ -79,7 +76,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm font-semibold text-white/80 hover:text-white transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#FF6B4A] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-sm"
+                className="text-sm font-semibold text-white/80 hover:text-white transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#F7941D] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-sm"
               >
                 {item.label}
               </a>
@@ -153,12 +150,13 @@ export function Navbar() {
             {/* Drawer Header */}
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FF6B4A] to-[#FFC24B] flex items-center justify-center text-white">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <span className="font-heading font-extrabold text-base tracking-tight text-white">
-                  ENGLISHTECH<span className="text-[#FF6B4A]">.PI</span>
-                </span>
+                <img
+                  src={logoUrl}
+                  alt="ENGLISHTECH.PI — logo oficial"
+                  width={96}
+                  height={96}
+                  className="h-9 w-auto object-contain"
+                />
               </div>
               <button
                 type="button"

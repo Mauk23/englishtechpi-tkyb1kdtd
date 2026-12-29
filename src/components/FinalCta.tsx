@@ -1,13 +1,13 @@
 import { Sparkles, Instagram } from 'lucide-react'
 import { WhatsAppButton } from './WhatsAppButton'
-import { INSTAGRAM_HANDLE, WHATSAPP_NUMBER_FORMATTED } from '@/lib/constants'
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_NUMBER_FORMATTED } from '@/lib/constants'
 
 export function FinalCta() {
   return (
-    <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#0A1F33] via-[#0F2B46] to-[#0A1F33] text-white overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#2E3192] via-[#1B2A5E] to-[#141B3D] text-white overflow-hidden">
       {/* Decorative ambient glowing circles */}
       <div
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-b from-[#FF6B4A]/20 to-[#FFC24B]/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-b from-[#E8402A]/20 to-[#F7941D]/10 blur-3xl"
         aria-hidden="true"
       />
       <div
@@ -48,7 +48,16 @@ export function FinalCta() {
           <p className="text-base sm:text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto">
             Fale direto com o professor e tire suas dúvidas sobre nível, horários e formato das
             aulas. Acompanhe também no Instagram{' '}
-            <strong className="text-[#FFC24B] font-bold">{INSTAGRAM_HANDLE}</strong>.
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${INSTAGRAM_HANDLE} (abre em nova aba)`}
+              className="text-[#F7941D] font-bold hover:text-[#E8402A] transition-colors underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7941D] rounded-sm"
+            >
+              {INSTAGRAM_HANDLE}
+            </a>
+            .
           </p>
 
           {/* Large WhatsApp CTA with pulse */}
@@ -70,8 +79,17 @@ export function FinalCta() {
               WhatsApp: <strong className="text-white">{WHATSAPP_NUMBER_FORMATTED}</strong>
             </span>
             <span className="flex items-center gap-2 font-medium">
-              <Instagram className="w-4 h-4 text-[#FF6B4A]" aria-hidden="true" />
-              Instagram: <strong className="text-white">{INSTAGRAM_HANDLE}</strong>
+              <Instagram className="w-4 h-4 text-[#F7941D]" aria-hidden="true" />
+              Instagram:{' '}
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${INSTAGRAM_HANDLE} (abre em nova aba)`}
+                className="text-white hover:text-[#F7941D] transition-colors underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7941D] rounded-sm"
+              >
+                {INSTAGRAM_HANDLE}
+              </a>
             </span>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { CheckCircle2, User, Volume2, TrendingUp, Sparkles } from 'lucide-react'
+import { CheckCircle2, Users, User, Volume2, TrendingUp, Sparkles } from 'lucide-react'
 
 interface AudienceItem {
   title: string
@@ -41,11 +41,11 @@ export function TargetAudience() {
       <div className="max-w-[1150px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF6B4A]/10 text-[#FF6B4A] text-xs font-extrabold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8402A]/10 text-[#E8402A] text-xs font-extrabold uppercase tracking-wider">
+            <Users className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Para quem é</span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#0F2B46] tracking-tight">
+          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1B2A5E] tracking-tight">
             Feito para quem quer destravar a fala
           </h2>
           <p className="text-base sm:text-lg text-[#5C6E82] leading-relaxed">
@@ -60,30 +60,30 @@ export function TargetAudience() {
             return (
               <div
                 key={item.title}
-                className="group relative bg-[#FBF6EF] rounded-3xl p-8 border border-slate-200/80 hover:border-[#FF6B4A]/50 hover:shadow-xl transition-all duration-300 motion-safe:hover:-translate-y-1.5 flex flex-col justify-between"
+                className="group relative bg-[#FBF6EF] rounded-3xl p-8 border border-slate-200/80 hover:border-[#E8402A]/50 hover:shadow-xl transition-all duration-300 motion-safe:hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0F2B46] text-white flex items-center justify-center shadow-md group-hover:bg-[#FF6B4A] transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-[#1B2A5E] text-white flex items-center justify-center shadow-md group-hover:bg-[#E8402A] transition-colors">
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-white text-[#FF6B4A] border border-slate-200 shadow-sm">
+                    <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-white text-[#E8402A] border border-slate-200 shadow-sm">
                       {item.tag}
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-extrabold text-xl text-[#0F2B46] mb-2 leading-snug">
+                  <h3 className="font-heading font-extrabold text-xl text-[#1B2A5E] mb-2 leading-snug">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs font-bold text-[#FF6B4A] uppercase tracking-wider mb-3">
+                  <p className="text-xs font-bold text-[#E8402A] uppercase tracking-wider mb-3">
                     {item.subtitle}
                   </p>
 
                   <p className="text-sm text-[#5C6E82] leading-relaxed">{item.description}</p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-[#0F2B46]">
+                <div className="pt-6 mt-6 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-[#1B2A5E]">
                   <CheckCircle2 className="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true" />
                   <span>Método 100% focado em você</span>
                 </div>
