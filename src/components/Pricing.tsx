@@ -63,6 +63,12 @@ export function Pricing() {
                 <li className="flex items-start gap-3 text-sm text-[#1A2B3C]">
                   <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
+                    <strong>2 aulas semanais</strong> de <strong>45 minutos</strong>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-[#1A2B3C]">
+                  <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
                     <strong>45 minutos</strong> por aula
                   </span>
                 </li>
@@ -129,7 +135,7 @@ export function Pricing() {
                 <li className="flex items-start gap-3 text-sm text-[#1A2B3C]">
                   <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    <strong>1 hora</strong> por aula
+                    <strong>2 aulas semanais</strong> de <strong>1 hora</strong>
                   </span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-[#1A2B3C]">
