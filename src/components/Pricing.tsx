@@ -153,9 +153,12 @@ export function Pricing() {
               </ul>
             </div>
 
-            <WhatsAppButton variant="primary" size="md" withPulse className="w-full">
-              Quero aula em grupo
-            </WhatsAppButton>
+            {/* Same spacing block as the individual card, so both buttons sit on the same line */}
+            <div className="pt-4 pb-4">
+              <WhatsAppButton variant="primary" size="md" withPulse className="w-full">
+                Quero aula em grupo
+              </WhatsAppButton>
+            </div>
           </div>
         </div>
 
