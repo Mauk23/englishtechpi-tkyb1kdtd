@@ -87,7 +87,7 @@ export function Pricing() {
               </ul>
             </div>
 
-            <WhatsAppButton variant="primary" size="md" className="w-full">
+            <WhatsAppButton variant="primary" size="md" withPulse className="w-full">
               Quero aula individual
             </WhatsAppButton>
           </div>
